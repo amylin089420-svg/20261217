@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <!-- 確保手機版面不會亂縮放，並支援觸控 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>3D 小鎮與電玩店闖關</title>
+
+  <!-- 引入外部樣式表 -->
+  <link rel="stylesheet" href="./style.css" />
+
+  <!-- 設定 importmap，指向本地的 three.module.js，不使用 CDN -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./lib/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- 3D 場景渲染區 -->
+  <div id="canvas-container"></div>
+
+  <!-- 靠近電玩店門口或攤販的互動提示 -->
+  <div id="prompt">按 E 開門</div>
+
+  <!-- 攤販商品體驗與原物料學習面板 -->
+  <div id="stall-panel" aria-live="polite">
+    <div class="stall-header">
+      <span id="stall-title">攤販名稱</span>
+      <div class="stall-header-actions">
+        <button id="stall-drop" type="button">放下商品</button>
+        <button id="stall-close" type="button">離開 (ESC)</button>
+      </div>
+    </div>
+    <div id="stall-items" class="stall-items"></div>
+    <div id="stall-detail" class="stall-detail">點選上方商品或原物料，體驗看看並認識它的由來！</div>
+  </div>
+
+  <!-- 闖關完成橫幅 -->
+  <div id="clear-banner">闖關完成！得分 0 / 3</div>
+
+  <!-- 轉場黑幕 -->
+  <div id="fade-overlay"></div>
+
+  <!-- 內嵌 game/index.html 的全螢幕 iframe -->
+  <iframe id="game-frame" title="電玩店 p5.js 遊戲"></iframe>
+
+  <!-- 手機觸控按鈕 -->
+  <div id="mobile-controls">
+    <div class="dpad">
+      <div class="empty"></div>
+      <button id="btn-up" aria-label="往前">↑</button>
+      <div class="empty"></div>
+      <button id="btn-left" aria-label="左轉">←</button>
+      <div class="empty"></div>
+      <button id="btn-right" aria-label="右轉">→</button>
+      <div class="empty"></div>
+      <button id="btn-down" aria-label="往後">↓</button>
+      <div class="empty"></div>
+    </div>
+    <button id="btn-action" aria-label="互動">E</button>
+  </div>
+
+  <!-- 引入主程式 -->
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
